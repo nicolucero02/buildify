@@ -1,8 +1,11 @@
+export type Language = "en" | "es";
+
 export type ToneOption = "Bold" | "Minimal" | "Luxury" | "Playful" | "Techy";
 
 export type GenerateConceptInput = {
   idea: string;
   tone: ToneOption;
+  language: Language;
 };
 
 export type ConceptResult = {

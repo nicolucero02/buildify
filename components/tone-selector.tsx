@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { TONE_OPTIONS } from "@/lib/mocks/tone-options";
+import { useLanguage } from "@/lib/i18n/language-context";
 import type { ToneOption } from "@/types/concept";
 
 type ToneSelectorProps = {
@@ -8,9 +9,11 @@ type ToneSelectorProps = {
 };
 
 export function ToneSelector({ selectedTone, onSelect }: ToneSelectorProps) {
+  const { t } = useLanguage();
+
   return (
     <div>
-      <div className="mb-3 text-sm text-white/50">Tone</div>
+      <div className="mb-3 text-sm text-white/50">{t.tone.title}</div>
       <div className="flex flex-wrap gap-2">
         {TONE_OPTIONS.map((option) => (
           <button
@@ -24,7 +27,7 @@ export function ToneSelector({ selectedTone, onSelect }: ToneSelectorProps) {
                 : "border-white/10 bg-white/5 text-white/70 hover:border-white/20 hover:bg-white/10"
             )}
           >
-            {option.label}
+            {t.tone.labels[option.value]}
           </button>
         ))}
       </div>
